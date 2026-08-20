@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heritage Around Me — Virasat</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            HERI<span>TAGE</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/explore">
+                Discover
+            </a>
+
+            <a href="/nearby">
+                Around Me
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="categories">
+
+        <div class="section-label">
+            LOCATION DISCOVERY
+        </div>
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Heritage <span>Around Me.</span>
+                </h2>
+
+            </div>
+
+            <p>
+                Discover cultural places and traditions
+                that you can explore.
+            </p>
+
+        </div>
+
+
+        <!-- LOCATION BUTTON -->
+
+        <div style="margin-bottom: 45px;">
+
+            <button
+                class="primary-button"
+                onclick="findLocation()"
+            >
+                📍 Find Heritage Near Me
+            </button>
+
+            <p
+                id="location-status"
+                style="
+                    color: #a39d91;
+                    margin-top: 15px;
+                    font-size: 14px;
+                "
+            >
+                Click the button to allow location access.
+            </p>
+
+        </div>
+
+
+      <!-- HERITAGE CARDS -->
+
+<div class="category-grid" id="heritage-results">
+
+</div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="logo">
+            HERI<span>TAGE</span>
+        </div>
+
+        <p>
+            Preserving stories. Connecting generations.
+        </p>
+
+        <div class="footer-bottom">
+            © 2026 Virasat
+        </div>
+
+    </footer>
+
+
+    <!-- LOCATION SCRIPT -->
+
+    <script>
+
+      function findLocation() {
+
+    const status = document.getElementById("location-status");
+
+    if (!navigator.geolocation) {
+        status.innerText =
+            "Location services are not supported by this browser.";
+        return;
+    }
+
+    status.innerText = "Finding your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            status.innerText =
+                "Finding heritage near you...";
+
+          fetch(`/api/nearby?lat=${latitude}&lon=${longitude}`)
+
+    .then(async response => {
+
+        const text = await response.text();
+
+        console.log("API status:", response.status);
+        console.log("API response:", text);
+
+        if (!response.ok) {
+            throw new Error(
+                `API returned ${response.status}: ${text}`
+            );
+        }
+
+        return JSON.parse(text);
+    })
+
+                .then(data => {
+
+                    status.innerText =
+                        "Heritage found near you.";
+
+                    displayNearbyHeritage(data);
+
+                })
+
+                .catch(error => {
+
+    console.error("Nearby error:", error);
+
+    status.innerText =
+        "ERROR: " + error.message;
+
+});
+        },
+
+        function(error) {
+
+            status.innerText =
+                "Unable to access your location. Please allow location permission.";
+
+        }
+    );
+}
+
+
+function displayNearbyHeritage(data) {
+
+    const container =
+        document.getElementById("heritage-results");
+
+    container.innerHTML = "";
+
+    data.forEach(item => {
+
+        const card = document.createElement("a");
+
+        card.href =
+            `/heritage/${encodeURIComponent(item.name)}`;
+
+        card.style.textDecoration = "none";
+        card.style.color = "inherit";
+
+        card.innerHTML = `
+
+            <div class="category-card">
+
+                <div class="category-icon">
+                    📍
+                </div>
+
+                <h3>
+                    ${item.name}
+                </h3>
+
+                <p>
+                    ${item.description}
+                </p>
+
+                <span>
+                    ${item.location}
+                    · ${item.distance} km away
+                </span>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+}
+
+   </script>
+
+</body>
+
+</html>

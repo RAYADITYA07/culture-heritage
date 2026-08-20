@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Heritage</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            HERI<span>TAGE</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Discover</a>
+            <a href="/#how">How It Works</a>
+            <a href="/#living">Living Heritage</a>
+        </div>
+
+    </nav>
+
+
+    <section class="categories">
+
+        <div class="section-label">
+            DISCOVER INDIA
+        </div>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    Explore <span>Heritage.</span>
+                </h2>
+            </div>
+
+            <p>
+                Discover the places, people and traditions
+                that make India's culture unique.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <form method="GET" action="/explore" style="margin-bottom: 50px;">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search heritage, places, crafts..."
+        style="
+            width: 100%;
+            padding: 18px;
+            background: #151310;
+            border: 1px solid #302b23;
+            border-radius: 6px;
+            color: #f5f1e8;
+            font-size: 16px;
+            outline: none;
+        "
+    >
+
+    <button
+        type="submit"
+        style="
+            margin-top: 12px;
+            padding: 12px 22px;
+            background: #d99a3d;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        "
+    >
+        Search
+    </button>
+
+</form>
+
+        <!-- HERITAGE CARDS -->
+
+        <!-- HERITAGE RESULTS -->
+
+<div class="category-grid">
+
+    {% for item in heritage %}
+
+<a href="/heritage/{{ item.name }}" style="text-decoration: none; color: inherit;">
+
+    <div class="category-card">
+
+        <div class="category-icon">
+            🏛️
+        </div>
+
+        <h3>
+            {{ item.name }}
+        </h3>
+
+        <p>
+            {{ item.description }}
+        </p>
+
+        <span>
+            {{ item.category }} · {{ item.location }}
+        </span>
+
+    </div>
+
+</a>
+
+{% else %}
+
+<p style="color: #a39d91;">
+    No heritage results found.
+</p>
+
+{% endfor %}
+
+</div>
+
+            <div class="category-card">
+
+                <div class="category-icon">
+                    🎨
+                </div>
+
+                <h3>
+                    Traditional Crafts
+                </h3>
+
+                <p>
+                    Meet the crafts and artisans preserving
+                    centuries-old techniques.
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+
+            <div class="category-card">
+
+                <div class="category-icon">
+                    🪔
+                </div>
+
+                <h3>
+                    Festivals & Traditions
+                </h3>
+
+                <p>
+                    Learn about India's diverse festivals,
+                    rituals and cultural practices.
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+
+            <div class="category-card">
+
+                <div class="category-icon">
+                    📜
+                </div>
+
+                <h3>
+                    Forgotten Stories
+                </h3>
+
+                <p>
+                    Discover legends and local stories
+                    hidden within India's communities.
+                </p>
+
+                <span>
+                    Explore →
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <div class="logo">
+            HERI<span>TAGE</span>
+        </div>
+
+        <p>
+            Preserving stories. Connecting generations.
+        </p>
+
+        <div class="footer-bottom">
+            © 2026 Heritage
+        </div>
+
+    </footer>
+
+</body>
+</html>
